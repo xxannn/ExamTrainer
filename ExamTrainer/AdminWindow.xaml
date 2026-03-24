@@ -1,0 +1,62 @@
+﻿<Window x:Class="ExamTrainer.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Администрирование" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border Background="#F0F4FA" CornerRadius="30" Margin="20">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Opacity="0.1"/>
+        </Border.Effect>
+
+        <Border Background="White" CornerRadius="30" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="⚙️ Панель администратора" FontSize="24" FontWeight="Bold" Foreground="#2D3436"/>
+                    <Button x:Name="CloseButton" Content="✕" Grid.Column="1" Width="30" Height="30"
+                            Background="Transparent" BorderThickness="0" Foreground="#999" FontSize="16"
+                            Cursor="Hand" Click="CloseButton_Click"/>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <Button Content="👥 Управление пользователями" Height="50" Margin="0,5"
+            Background="#6C5CE7" Foreground="White" BorderThickness="0"
+            Click="UsersButton_Click"/>
+                        <Button Content="➕ Добавить вопрос" Height="50" Margin="0,5"
+            Background="#6C5CE7" Foreground="White" BorderThickness="0"
+            Click="AddQuestionButton_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <Button Content="📚 Управление предметами" Height="50" Margin="0,5"
+            Background="#6C5CE7" Foreground="White" BorderThickness="0"
+            Click="SubjectsButton_Click"/>
+                        <Button Content="📊 Общая статистика" Height="50" Margin="0,5"
+            Background="#6C5CE7" Foreground="White" BorderThickness="0"
+            Click="StatsButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

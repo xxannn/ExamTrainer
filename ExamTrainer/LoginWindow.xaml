@@ -1,0 +1,70 @@
+﻿<Window x:Class="ExamTrainer.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход" Height="400" Width="350"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border Background="#F0F4FA" CornerRadius="30" Margin="20">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Opacity="0.1"/>
+        </Border.Effect>
+        <Border Background="White" CornerRadius="30" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Добро пожаловать!" 
+                           FontSize="22" FontWeight="Bold" 
+                           Grid.Row="0" Margin="0,0,0,20"
+                           HorizontalAlignment="Center"/>
+
+                <TextBox x:Name="LoginBox" 
+                         Grid.Row="1" 
+                         Margin="0,5" 
+                         Height="35" 
+                         Padding="10"
+                         Text="student1"/>
+
+                <PasswordBox x:Name="PasswordBox" 
+                             Grid.Row="2" 
+                             Margin="0,5" 
+                             Height="35"
+                             Padding="10"/>
+
+                <CheckBox x:Name="RememberMeCheckBox" 
+                          Content="Запомнить меня" 
+                          Grid.Row="3" 
+                          Margin="0,5"/>
+
+                <Button x:Name="LoginButton" 
+                        Content="Войти" 
+                        Grid.Row="4" 
+                        Height="40" 
+                        Margin="0,10" 
+                        Background="#6C5CE7"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Click="LoginButton_Click"/>
+
+                <TextBlock x:Name="ErrorText" 
+                           Grid.Row="5"
+                           Foreground="Red"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"
+                           Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

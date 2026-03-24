@@ -1,0 +1,143 @@
+﻿<Window x:Class="ExamTrainer.ManageUsersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление пользователями" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Border Background="#F0F4FA" CornerRadius="30" Margin="20">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Opacity="0.1"/>
+        </Border.Effect>
+
+        <Border Background="White" CornerRadius="30" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="👥 Управление пользователями" 
+                               FontSize="24" 
+                               FontWeight="Bold"
+                               Foreground="#2D3436"/>
+
+                    <Button x:Name="CloseButton" 
+                            Content="✕" 
+                            Grid.Column="1"
+                            Width="30" Height="30"
+                            Background="Transparent" 
+                            BorderThickness="0"
+                            Foreground="#999"
+                            FontSize="16"
+                            Cursor="Hand"
+                            Click="CloseButton_Click"/>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,20,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="SearchBox" 
+                             Grid.Column="0"
+                             Height="35"
+                             Padding="10"
+                             TextChanged="SearchBox_TextChanged"/>
+
+                    <ComboBox x:Name="RoleFilterCombo" 
+                              Grid.Column="1"
+                              Width="120"
+                              Height="35"
+                              Margin="10,0,10,0"
+                              SelectionChanged="RoleFilterCombo_SelectionChanged">
+                        <ComboBoxItem Content="Все роли" IsSelected="True"/>
+                        <ComboBoxItem Content="Администраторы"/>
+                        <ComboBoxItem Content="Учителя"/>
+                        <ComboBoxItem Content="Ученики"/>
+                    </ComboBox>
+
+                    <Button x:Name="AddUserButton" 
+                            Grid.Column="2"
+                            Content="➕ Добавить"
+                            Height="35"
+                            Width="100"
+                            Background="#6C5CE7"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="AddUserButton_Click"/>
+                </Grid>
+
+                <DataGrid x:Name="UsersGrid" 
+                          Grid.Row="2"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          Background="White"
+                          BorderBrush="#E0E0E0"
+                          BorderThickness="1"
+                          RowHeight="40"
+                          FontSize="14">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding UserID}" Width="50"/>
+                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="200"/>
+                        <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="120"/>
+                        <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="120"/>
+                        <DataGridTextColumn Header="Класс" Binding="{Binding ClassName}" Width="80"/>
+                        <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70"/>
+                        <DataGridTemplateColumn Header="Действия" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button Content="✏️" Width="30" Height="30" Margin="2"
+                                                Background="Transparent" BorderThickness="0" FontSize="16"
+                                                Cursor="Hand" Click="EditUserButton_Click" Tag="{Binding UserID}"/>
+                                        <Button Content="🔒" Width="30" Height="30" Margin="2"
+                                                Background="Transparent" BorderThickness="0" FontSize="16"
+                                                Cursor="Hand" Click="ToggleActiveButton_Click" Tag="{Binding UserID}"/>
+                                        <Button Content="🗑️" Width="30" Height="30" Margin="2"
+                                                Background="Transparent" BorderThickness="0" FontSize="16"
+                                                Cursor="Hand" Click="DeleteUserButton_Click" Tag="{Binding UserID}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Border Grid.Row="3"
+                        Background="#F8F9FD"
+                        CornerRadius="15"
+                        Padding="15"
+                        Margin="0,20,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="TotalUsersText" Grid.Column="0" Text="Всего: 0" FontSize="14" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="AdminsCountText" Grid.Column="1" Text="Админов: 0" FontSize="14" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TeachersCountText" Grid.Column="2" Text="Учителей: 0" FontSize="14" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="StudentsCountText" Grid.Column="3" Text="Учеников: 0" FontSize="14" HorizontalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Border>
+</Window>
